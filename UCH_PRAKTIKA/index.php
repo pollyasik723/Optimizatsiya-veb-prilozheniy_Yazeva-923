@@ -31,9 +31,19 @@ echo "<script>console.log('Пик памяти PHP (Джино): " . round(memor
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Хлебный домик — свежая выпечка</title>
+    
+        <!-- Open Graph и Twitter Card для главной страницы -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Хлебный домик — свежая выпечка и десерты на заказ в СПб">
+    <meta property="og:description" content="Ремесленная пекарня в Санкт-Петербурге: свежий хлеб на закваске, румяные пирожки и корпусные десерты из натурального сливочного масла с доставкой.">
+    <meta property="og:image" content="https://ccbad4b00eca.hosting.myjino.ru/assets/img/og-preview.jpeg">
+    <meta property="og:url" content="https://ccbad4b00eca.hosting.myjino.ru">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="assets/css/style.css">
+    
     <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
+    
     (function(m,e,t,r,i,k,a){
         m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
         m[i].l=1*new Date();
