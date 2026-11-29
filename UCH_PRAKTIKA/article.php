@@ -8,6 +8,16 @@ require_once __DIR__ . '/includes/functions.php';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Корпусные десерты заказать с доставкой в СПб | Хлебный домик</title>
+
+    <!-- Open Graph и Twitter Card для главной страницы -->
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Корпусные десерты: что это такое и как заказать в СПб">
+    <meta property="og:description" content="Узнайте, что такое корпусные десерты и почему они украсят любой праздник. Свежие песочные корзиночки и муссовые пирожные на заказ в СПб.">
+    <meta property="og:image" content="https://ccbad4b00eca.hosting.myjino.ru/assets/img/desser-2.jpeg">
+    <meta property="og:url" content="https://ccbad4b00eca.hosting.myjino.ru/article.php">
+    <meta name="twitter:card" content="summary_large_image">
+
+    
     <meta name="description" content="Узнайте, что такое корпусные десерты и почему они украсят любой праздник. Свежие песочные корзиночки, тарты и чизкейки на заказ в СПб от пекарни «Хлебный домик».">
     <link rel="stylesheet" href="assets/css/style.css">
     <style>
