@@ -108,12 +108,18 @@ echo "<script>console.log('Пик памяти PHP (Джино): " . round(memor
                 ?>
                     <div class="product-card" data-category="<?= htmlspecialchars($p['category'] ?? '') ?>">
                         <div class="product-image">
-                            <?php if (!empty($p['image']) && strpos($p['image'], 'unsplash') === false): ?>
-                                <img src="<?= htmlspecialchars($p['image']) ?>" alt="<?= htmlspecialchars($p['name']) ?>" loading="lazy">
-                            <?php else: ?>
-                                <span class="emoji"><?= $emojiMap[$p['category']] ?? '🥖' ?></span>
-                            <?php endif; ?>
-                        </div>
+    <?php if (!empty($p['image']) && strpos($p['image'], 'unsplash') === false): ?>
+        <!-- Добавлены width, height и пример адаптивного srcset -->
+        <img src="<?= htmlspecialchars($p['image']) ?>" 
+            srcset="<?= htmlspecialchars($p['image']) ?> 1x, <?= htmlspecialchars($p['image']) ?> 2x" 
+             alt="<?= htmlspecialchars($p['name']) ?>" 
+             width="280" 
+             height="200" 
+             loading="lazy">
+    <?php else: ?>
+        <span class="emoji"><?= $emojiMap[$p['category']] ?? '🥖' ?></span>
+    <?php endif; ?>
+</div>
                         <div class="product-info">
                             <h3><?= htmlspecialchars($p['name']) ?></h3>
                             <p class="product-desc"><?= htmlspecialchars($p['description']) ?></p>
@@ -147,38 +153,38 @@ echo "<script>console.log('Пик памяти PHP (Джино): " . round(memor
         <div class="modal-content" style="max-width:500px">
             <span class="modal-close" onclick="closeCheckout()">&times;</span>
             <h2>Оформление заказа</h2>
-            <form id="orderForm" onsubmit="submitOrder(event)">
-                <div class="form-group">
-                    <label>Имя *</label>
-                    <input type="text" name="customer_name" required>
-                    <div class="error-text"></div>
-                </div>
-<div class="form-group">
-    <label>Телефон *</label>
-    <input type="tel" name="customer_phone" required pattern="(7|8)\d{10}" title="11 цифр, начинается с 7 или 8">
-    <div class="error-text"></div>
-</div>
-                <div class="form-group">
-                    <label>Email *</label>
-                    <input type="email" name="customer_email" required pattern="[^\s@]+@[^\s@]+\.[^\s@]+" title="Введите корректный email (например, user@example.com)">
-                    <div class="error-text"></div>
-                </div>
-                <div class="form-group">
-                    <label>Адрес доставки *</label>
-                    <input type="text" name="delivery_address" required>
-                    <div class="error-text"></div>
-                </div>
-                <div class="form-group">
-                    <label>Дата доставки *</label>
-                    <input type="date" name="delivery_date" required>
-                    <div class="error-text"></div>
-                </div>
-                <div class="form-group">
-                    <label>Комментарий</label>
-                    <textarea name="comment" rows="3"></textarea>
-                </div>
-                <button type="submit" class="btn btn-primary w-100">Отправить заказ</button>
-            </form>
+<form id="orderForm" onsubmit="submitOrder(event)">
+    <div class="form-group">
+        <label for="customer_name">Имя *</label>
+        <input type="text" id="customer_name" name="customer_name" autocomplete="name" required>
+        <div class="error-text"></div>
+    </div>
+    <div class="form-group">
+        <label for="customer_phone">Телефон *</label>
+        <input type="tel" id="customer_phone" name="customer_phone" autocomplete="tel" required pattern="(7|8)\d{10}" title="11 цифр, начинается с 7 или 8">
+        <div class="error-text"></div>
+    </div>
+    <div class="form-group">
+        <label for="customer_email">Email *</label>
+        <input type="email" id="customer_email" name="customer_email" autocomplete="email" required pattern="[^\s@]+@[^\s@]+\.[^\s@]+" title="Введите корректный email (например, user@example.com)">
+        <div class="error-text"></div>
+    </div>
+    <div class="form-group">
+        <label for="delivery_address">Адрес доставки *</label>
+        <input type="text" id="delivery_address" name="delivery_address" autocomplete="street-address" required>
+        <div class="error-text"></div>
+    </div>
+    <div class="form-group">
+        <label for="delivery_date">Дата доставки *</label>
+        <input type="date" id="delivery_date" name="delivery_date" required>
+        <div class="error-text"></div>
+    </div>
+    <div class="form-group">
+        <label for="comment">Комментарий</label>
+        <textarea id="comment" name="comment" rows="3"></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary w-100">Отправить заказ</button>
+</form>
         </div>
     </div>
 
