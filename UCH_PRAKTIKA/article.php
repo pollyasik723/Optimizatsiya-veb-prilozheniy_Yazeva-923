@@ -70,23 +70,32 @@ require_once __DIR__ . '/includes/functions.php';
             margin: 1.2rem 0;
             box-shadow: 0 2px 8px rgba(0,0,0,0.08);
         }
-        .article-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 1.5rem 0;
-            font-size: 0.95rem;
-        }
-        .article-table th,
-        .article-table td {
-            border: 1px solid #eee;
-            padding: 0.85rem 1rem;
-            text-align: left;
-        }
-        .article-table th {
-            background: #fdf6f0;
-            color: #5d4037;
-            font-weight: 600;
-        }
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 1.5rem 0;
+}
+.article-table {
+    width: 100%;
+    min-width: 520px;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+.article-table th,
+.article-table td {
+    border: 1px solid #eee;
+    padding: 0.85rem 1rem;
+    text-align: left;
+    word-break: break-word;
+    overflow-wrap: break-word;
+}
+.article-table th {
+    background: #fdf6f0;
+    color: #5d4037;
+    font-weight: 600;
+}
+
         .article-link {
             color: #c0392b;
             font-weight: 600;
@@ -106,13 +115,18 @@ require_once __DIR__ . '/includes/functions.php';
             margin-bottom: 1rem;
         }
         @media (max-width: 768px) {
-            .article-card {
-                padding: 1.5rem;
-            }
-            .article-table {
-                font-size: 0.85rem;
-            }
-        }
+    .article-card {
+        padding: 1.5rem;
+    }
+    .article-table {
+        font-size: 0.85rem;
+    }
+    .article-table th,
+    .article-table td {
+        padding: 0.65rem 0.75rem;
+    }
+}
+
     </style>
 
     <!-- Микроразметка Schema.org типа Article (JSON-LD) -->
@@ -197,6 +211,7 @@ require_once __DIR__ . '/includes/functions.php';
                 </ul>
 
                 <h2>Сравнение корпусных и классических десертов для фуршета</h2>
+                <div class="table-responsive">
                 <table class="article-table">
                     <thead>
                         <tr>
@@ -228,7 +243,7 @@ require_once __DIR__ . '/includes/functions.php';
 
                         </tr>
                     </tbody>
-                </table>
+                </table></div>
                                 <h2>Как выбрать набор десертов с доставкой в СПб</h2>
                 <p>Если вы хотите корпусные десерты купить с доставкой для семейного чаепития или офиса, проверьте три параметра. Во-первых, уточните срок изготовления: главная особенность таких сладостей — свежий хруст, поэтому пирожные стоит заказывать в день выпечки. Во-вторых, изучите состав — в нём не должно быть маргарина и ароматизаторов. В-третьих, заранее выберите точный интервал курьерской службы, чтобы угощение приехало свежим к началу праздника.</p>
 
