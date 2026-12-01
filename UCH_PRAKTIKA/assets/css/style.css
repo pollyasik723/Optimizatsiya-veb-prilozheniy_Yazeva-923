@@ -32,12 +32,7 @@ body {
     top: 0;
     z-index: 100;
 }
-/*.header-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 60px;
-}*/
+
 .header-inner {
     display: flex;
     flex-wrap: wrap;
@@ -652,4 +647,57 @@ body {
 }
 .order-total strong {
     color: #c0392b;
+}
+@media (max-width: 1024px) {
+    .filter-btn,
+    .product-desc,
+    .btn-add,
+    .form-group label,
+    .form-group input,
+    .form-group select,
+    .form-group textarea,
+    .form-group .error-text,
+    .btn,
+    .btn-sm,
+    .site-footer,
+    .value-card p,
+    .team-role,
+    .team-card p,
+    .contact-item strong,
+    .contact-item p,
+    .info-card p,
+    .order-date,
+    .order-status,
+    .order-item,
+    .order-footer,
+    .order-total {
+        font-size: 1rem;
+    }
+
+     .filter-btn,
+    .btn-add,
+    .btn,
+    .btn-sm,
+    .btn-fav,
+    .modal-close,
+    .site-header nav a {
+        min-height: 48px;
+        min-width: 48px;
+    }
+
+    .filter-btn,
+    .btn-add,
+    .btn,
+    .btn-sm,
+    .btn-fav,
+    .modal-close,
+    .site-header nav a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .site-header nav a {
+        padding: 0.5rem 0.75rem;
+    }
 }
