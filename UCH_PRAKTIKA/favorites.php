@@ -54,7 +54,12 @@ $emojiMap = ['Хлеб' => '🍞', 'Выпечка' => '🥐', 'Пирожки' 
                         <div class="product-card">
                             <div class="product-image">
                             <?php if (!empty($p['image']) && strpos($p['image'], 'unsplash') === false): ?>
-                                <img src="<?= htmlspecialchars($p['image']) ?>" alt="<?= htmlspecialchars($p['name']) ?>" loading="lazy">
+                                <img src="<?= htmlspecialchars($p['image']) ?>" 
+            srcset="<?= htmlspecialchars($p['image']) ?> 1x, <?= htmlspecialchars($p['image']) ?> 2x" 
+             alt="<?= htmlspecialchars($p['name']) ?>" 
+             width="280" 
+             height="200" 
+             loading="lazy">
                             <?php else: ?>
                                 <span class="emoji"><?= $emojiMap[$p['category']] ?? '🥖' ?></span>
                             <?php endif; ?>
