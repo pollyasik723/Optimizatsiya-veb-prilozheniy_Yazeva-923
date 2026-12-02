@@ -188,6 +188,71 @@ echo "<script>console.log('Пик памяти PHP (Джино): " . round(memor
         </div>
     </div>
 
+    <!-- Форма подписки на email-рассылку -->
+    <section class="subscribe-section" style="background-color: #fdf6f0; padding: 40px 15px; border-top: 1px solid #eee;">
+        <div class="container" style="text-align: center; max-width: 600px; margin: 0 auto;">
+            <h3 style="color: #c0392b; margin-bottom: 10px; font-size: 1.5rem;">Получайте свежую выпечку первыми! 🥐</h3>
+            <p style="color: #555; margin-bottom: 20px; font-size: 16px;">Подпишитесь и получите <strong>скидку 10%</strong> на первый заказ.</p>
+            
+            <form id="subscribeForm" style="display: flex; flex-direction: column; gap: 15px; align-items: center;">
+                <input type="text" id="sub_name" name="name" placeholder="Ваше имя" required style="width: 100%; max-width: 400px; padding: 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 16px; box-sizing: border-box;">
+                <input type="email" id="sub_email" name="email" placeholder="Ваш Email" required style="width: 100%; max-width: 400px; padding: 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 16px; box-sizing: border-box;">
+                
+                <label style="display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: #666; text-align: left; max-width: 400px; width: 100%;">
+                    <input type="checkbox" id="sub_consent" required style="margin-top: 4px; width: 16px; height: 16px; flex-shrink: 0;">
+                    <span>Я согласен на обработку персональных данных и получение рассылок, а также с <a href="#" style="color: #c0392b; text-decoration: underline;">политикой обработки персональных данных</a></span>
+                </label>
+                
+                <button type="submit" id="subBtn" disabled style="background-color: #c0392b; color: white; border: none; padding: 12px 30px; border-radius: 6px; font-size: 16px; cursor: not-allowed; opacity: 0.5; transition: 0.3s; width: 100%; max-width: 400px; font-weight: bold;">
+                    Подписаться
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Скрипт для активации кнопки и отправки -->
+    <script>
+        const subCheckbox = document.getElementById('sub_consent');
+        const subBtn = document.getElementById('subBtn');
+        
+        subCheckbox.addEventListener('change', function() {
+            subBtn.disabled = !this.checked;
+            subBtn.style.opacity = this.checked ? '1' : '0.5';
+            subBtn.style.cursor = this.checked ? 'pointer' : 'not-allowed';
+        });
+
+        document.getElementById('subscribeForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const email = document.getElementById('sub_email').value;
+            const name = document.getElementById('sub_name').value;
+
+            // Клиентская валидация (используем функцию из order_handler.js)
+            if (!validateEmail(email)) {
+                showNotification('Введите корректный email', true);
+                return;
+            }
+
+            try {
+                const res = await fetch('api/subscribe_api.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name: name, email: email })
+                });
+                
+                if (!res.ok) throw new Error('Ошибка сервера');
+                
+                showNotification('Вы успешно подписались!');
+                this.reset();
+                subBtn.disabled = true;
+                subBtn.style.opacity = '0.5';
+            } catch (err) {
+                showNotification('Ошибка при подписке', true);
+            }
+        });
+    </script>
+         
+    
+    
     <footer class="site-footer">
         <div class="container">
             <p>© 2026 Хлебный домик. Все права защищены.</p>
